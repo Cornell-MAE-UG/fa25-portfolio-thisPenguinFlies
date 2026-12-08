@@ -8,3 +8,32 @@ $color_scheme: '{{ site.color_scheme }}';
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Merriweather:wght@400;700&display=swap');
 @import "custom";
 
+/* Snippet from Claude AI */
+html, body {
+  height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;        /* main grows to fill space, footer stays below it */
+  padding-bottom: 2rem;  /* breathing room above the footer */
+}
+
+/* Clears any floated photo so main contains it */
+main::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.footer {
+  flex-shrink: 0;
+  position: static;      /* overrides any fixed/absolute positioning */
+  clear: both;
+}
+/* End snippet from Claude AI */
